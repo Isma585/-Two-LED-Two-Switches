@@ -1,0 +1,45 @@
+
+const int button1 = 9;
+const int button2 = 7;
+
+const int led1 = 10;
+const int led2 = 8;
+
+bool ledState1 = LOW;
+bool ledState2 = LOW;
+
+bool lastButton1 = HIGH;
+bool lastButton2 = HIGH;
+
+void setup() {
+  pinMode(button1, INPUT_PULLUP);
+  pinMode(button2, INPUT_PULLUP);
+
+  pinMode(led1, OUTPUT);
+  pinMode(led2, OUTPUT);
+
+  digitalWrite(led1, LOW);
+  digitalWrite(led2, LOW);
+}
+
+void loop() {
+  bool currentButton1 = digitalRead(button1);
+  bool currentButton2 = digitalRead(button2);
+
+  // Switch 1 controls LED 1
+  if (lastButton1 == HIGH && currentButton1 == LOW) {
+    ledState1 = !ledState1;
+    digitalWrite(led1, ledState1);
+    delay(50);
+  }
+
+  // Switch 2 controls LED 2
+  if (lastButton2 == HIGH && currentButton2 == LOW) {
+    ledState2 = !ledState2;
+    digitalWrite(led2, ledState2);
+    delay(50);
+  }
+
+  lastButton1 = currentButton1;
+  lastButton2 = currentButton2;
+}
